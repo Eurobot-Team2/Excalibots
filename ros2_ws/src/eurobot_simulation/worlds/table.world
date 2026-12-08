@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<sdf version="1.7">
+  <world name="eurobot_table">
+    <gravity>0 0 -9.81</gravity>
+
+    <physics name="default_physics" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin
+      filename="ignition-gazebo-physics-system"
+      name="ignition::gazebo::systems::Physics"/>
+
+    <plugin
+      filename="ignition-gazebo-user-commands-system"
+      name="ignition::gazebo::systems::UserCommands"/>
+
+    <plugin
+      filename="ignition-gazebo-scene-broadcaster-system"
+      name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin
+      filename="ignition-gazebo-sensors-system"
+      name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Textured 3 m x 2 m playing surface -->
+    <include>
+      <uri>model://table_surface</uri>
+    </include>
+
+    <!-- Physical perimeter: 22 mm thick, 70 mm high.
+         Wall inner faces align with the floor edges. -->
+    <model name="arena_boundaries">
+      <static>true</static>
+
+      <!-- X-min boundary -->
+      <link name="wall_x_min">
+        <pose>-1.511 0 0.035 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>0.022 2.044 0.070</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.022 2.044 0.070</size></box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <!-- X-max boundary -->
+      <link name="wall_x_max">
+        <pose>1.511 0 0.035 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>0.022 2.044 0.070</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>0.022 2.044 0.070</size></box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Y-min boundary -->
+      <link name="wall_y_min">
+        <pose>0 -1.011 0.035 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>3.022 0.022 0.070</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>3.022 0.022 0.070</size></box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+
+      <!-- Y-max boundary -->
+      <link name="wall_y_max">
+        <pose>0 1.011 0.035 0 0 0</pose>
+        <collision name="collision">
+          <geometry>
+            <box><size>3.022 0.022 0.070</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>3.022 0.022 0.070</size></box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.18 0.18 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <light name="sun" type="directional">
+      <pose>0 0 5 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <direction>-0.3 0.2 -1</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+    </light>
+  </world>
+</sdf>

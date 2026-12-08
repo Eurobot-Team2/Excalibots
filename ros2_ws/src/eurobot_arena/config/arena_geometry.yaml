@@ -1,0 +1,455 @@
+# Eurobot 2027 arena geometry.
+#
+# Coordinate frame:
+#   World origin: centre of the arena
+#   X: positive towards the blue throne room
+#   Y: positive towards one end of the arena
+#   Z: vertical
+#   Units: metres
+#   Angles: degrees, counter-clockwise about +Z
+#
+# Geometry sources:
+#   Official dimensions: Eurobot2027_Rules_EN.pdf
+#   Extracted positions: assets/table.svg
+#   Physical boundary and stone poses: worlds/arena.world
+#
+# IMPORTANT:
+#   SVG measurements and official nominal dimensions are recorded separately.
+#   Do not treat game markings as physical obstacles.
+
+coordinate_frame:
+  name: arena
+  origin: centre
+  x_axis: positive_towards_blue
+  y_axis: positive_towards_positive_table_end
+  z_axis: vertical
+
+arena:
+  length: 3.000
+  width: 2.000
+
+  boundaries:
+    inner_faces:
+      x_min: -1.500
+      x_max: 1.500
+      y_min: -1.000
+      y_max: 1.000
+
+    border_thickness: 0.022
+    border_height: 0.070
+
+    source: arena.world
+
+# Fixed physical geometry.
+physical_geometry:
+  boundaries:
+    type: rectangular_walls
+    static: true
+    source: arena.world
+    walls:
+      - id: wall_x_min
+        pose: [-1.511, 0.000, 0.035]
+        size: [0.022, 2.044, 0.070]
+
+      - id: wall_x_max
+        pose: [1.511, 0.000, 0.035]
+        size: [0.022, 2.044, 0.070]
+
+      - id: wall_y_min
+        pose: [0.000, -1.011, 0.035]
+        size: [3.022, 0.022, 0.070]
+
+      - id: wall_y_max
+        pose: [0.000, 1.011, 0.035]
+        size: [3.022, 0.022, 0.070]
+
+  table_surface:
+    size: [3.000, 2.000]
+    top_z: 0.000
+    source: table_surface/model.sdf
+
+# Stone specifications from the annual rules.
+stones:
+  official:
+    total_count: 30
+    length: 0.320
+    width: 0.110
+    height: 0.110
+
+    marker:
+      family: aruco
+      id: 13
+      placement: four_large_faces
+      dictionary: DICT_4X4_100
+      marker_size: 0.077667
+
+  quarries:
+    count: 10
+    stones_per_stack: 3
+    source: arena.world
+
+    # These are initial stack locations, not permanent obstacles.
+    # The stone state must be updated when stones are collected.
+    state_model:
+      initial_state: available
+      possible_states:
+        - available
+        - reserved
+        - collected
+        - unknown
+
+    stacks:
+      - id: stack_01
+        label: S01
+        position: [-0.7490, 0.9394]
+        yaw_deg: 0.0
+
+      - id: stack_02
+        label: S02
+        position: [-0.7490, -0.9394]
+        yaw_deg: 0.0
+
+      - id: stack_03
+        label: S03
+        position: [-0.2509, 0.9450]
+        yaw_deg: 0.0
+
+      - id: stack_04
+        label: S04
+        position: [-0.2509, -0.9450]
+        yaw_deg: 0.0
+
+      - id: stack_05
+        label: S05
+        position: [0.2536, 0.9450]
+        yaw_deg: 0.0
+
+      - id: stack_06
+        label: S06
+        position: [0.2536, -0.9450]
+        yaw_deg: 0.0
+
+      - id: stack_07
+        label: S07
+        position: [0.7505, 0.9450]
+        yaw_deg: 0.0
+
+      - id: stack_08
+        label: S08
+        position: [0.7505, -0.9450]
+        yaw_deg: 0.0
+
+      - id: stack_09
+        label: S09
+        position: [-0.0028, 0.4980]
+        yaw_deg: -89.8
+
+      - id: stack_10
+        label: S10
+        position: [0.0039, -0.5016]
+        yaw_deg: 88.9
+
+# Team starting and finishing zones.
+throne_rooms:
+  official_size: [0.500, 0.500]
+  boundary_line_included: true
+
+  svg_measured_size:
+    yellow: [0.4911, 0.4886]
+    blue: [0.4904, 0.4904]
+
+  zones:
+    yellow:
+      label: TR-Y
+      centre: [-1.2501, -0.0001]
+      yaw_deg: 0.0
+
+    blue:
+      label: TR-B
+      centre: [1.2500, 0.0000]
+      yaw_deg: 0.0
+
+# SIMA starting areas, also referred to as stables.
+sima_starting_areas:
+  official_size: [0.300, 0.200]
+  svg_measured_size: [0.290, 0.190]
+  boundary_line_included: true
+
+  zones:
+    - id: blue_start_north
+      label: SIMA-B01
+      team: blue
+      centre: [1.4000, 0.8500]
+      size: [0.290, 0.190]
+      yaw_deg: -90.0
+
+    - id: blue_start_south
+      label: SIMA-B02
+      team: blue
+      centre: [1.4003, -0.8500]
+      size: [0.290, 0.190]
+      yaw_deg: -90.0
+
+    - id: yellow_start_north
+      label: SIMA-Y01
+      team: yellow
+      centre: [-1.4000, 0.8500]
+      size: [0.290, 0.190]
+      yaw_deg: -90.0
+
+    - id: yellow_start_south
+      label: SIMA-Y02
+      team: yellow
+      centre: [-1.3997, -0.8500]
+      size: [0.290, 0.190]
+      yaw_deg: -90.0
+
+# Six moat areas extracted from the PAMI SVG layer.
+# These are game zones, not automatically physical obstacles.
+moat_areas:
+  count: 6
+  boundary_line_included: true
+  svg_measured_size: [0.390, 0.190]
+
+  zones:
+    - id: moat_01
+      label: M01
+      centre: [0.4503, -0.0001]
+      yaw_deg: -90.0
+
+    - id: moat_02
+      label: M02
+      centre: [0.6793, 0.5707]
+      yaw_deg: -135.0
+
+    - id: moat_03
+      label: M03
+      centre: [-0.6793, -0.5707]
+      yaw_deg: -135.0
+
+    - id: moat_04
+      label: M04
+      centre: [-0.6793, 0.5707]
+      yaw_deg: -45.0
+
+    - id: moat_05
+      label: M05
+      centre: [0.6793, -0.5707]
+      yaw_deg: -45.0
+
+    - id: moat_06
+      label: M06
+      centre: [-0.4497, -0.0001]
+      yaw_deg: -90.0
+
+# Construction zones extracted from the SVG dépose layer.
+construction_zones:
+  source: assets/table.svg
+
+  official_dimensions:
+    wall_rectangle: [0.400, 0.200]
+    tower_diameter: 0.200
+
+  svg_measured_dimensions:
+    wall_rectangle: [0.390, 0.190]
+    tower_diameter: 0.190
+
+  # Rectangular construction markings.
+  # Gate candidates are an interpretation of the layout drawing,
+  # not explicitly named coordinates in the written rules.
+  wall_zones:
+    - id: wall_01
+      label: W01
+      team: yellow
+      centre: [-1.2500, 0.6000]
+      size: [0.390, 0.190]
+      yaw_deg: 0.0
+      gate_candidate: false
+
+    - id: wall_02
+
+      label: W02
+
+      team: yellow
+      centre: [-0.8207, 0.4292]
+      size: [0.390, 0.190]
+      yaw_deg: -45.0
+      gate_candidate: false
+
+    - id: wall_03
+
+      label: W03
+
+      team: yellow
+      centre: [-0.8207, -0.4293]
+      size: [0.390, 0.190]
+      yaw_deg: -135.0
+      gate_candidate: false
+
+    - id: wall_04
+
+      label: W04
+
+      team: yellow
+      centre: [-1.2500, -0.6000]
+      size: [0.390, 0.190]
+      yaw_deg: 0.0
+      gate_candidate: false
+
+    - id: wall_05
+
+      label: W05
+
+      team: blue
+      centre: [0.8207, -0.4293]
+      size: [0.390, 0.190]
+      yaw_deg: -45.0
+      gate_candidate: false
+
+    - id: wall_06
+
+      label: W06
+
+      team: blue
+      centre: [0.8207, 0.4292]
+      size: [0.390, 0.190]
+      yaw_deg: -135.0
+      gate_candidate: false
+
+    - id: wall_07
+
+      label: W07
+
+      team: yellow
+      centre: [-0.6500, 0.0000]
+      size: [0.390, 0.190]
+      yaw_deg: -90.0
+      gate_candidate: true
+
+    - id: wall_08
+
+      label: W08
+
+      team: blue
+      centre: [1.2501, 0.6000]
+      size: [0.390, 0.190]
+      yaw_deg: 180.0
+      gate_candidate: false
+
+    - id: wall_09
+
+      label: W09
+
+      team: blue
+      centre: [1.2501, -0.6000]
+      size: [0.390, 0.190]
+      yaw_deg: 180.0
+      gate_candidate: false
+
+    - id: wall_10
+
+      label: W10
+
+      team: blue
+      centre: [0.6501, 0.0000]
+      size: [0.390, 0.190]
+      yaw_deg: -90.0
+      gate_candidate: true
+
+  # Circular construction markings.
+  tower_zones:
+    - id: tower_01
+      label: T01
+      team: yellow
+      centre: [-1.0000, 0.6000]
+      svg_radius: 0.095
+
+    - id: tower_02
+
+      label: T02
+
+      team: yellow
+      centre: [-0.6500, 0.2500]
+      svg_radius: 0.095
+
+    - id: tower_03
+
+      label: T03
+
+      team: yellow
+      centre: [-1.0000, -0.6000]
+      svg_radius: 0.095
+
+    - id: tower_04
+
+      label: T04
+
+      team: yellow
+      centre: [-0.6500, -0.2500]
+      svg_radius: 0.095
+
+    - id: tower_05
+
+      label: T05
+
+      team: blue
+      centre: [1.0000, 0.6000]
+      svg_radius: 0.095
+
+    - id: tower_06
+
+      label: T06
+
+      team: blue
+      centre: [0.6500, 0.2500]
+      svg_radius: 0.095
+
+    - id: tower_07
+
+      label: T07
+
+      team: blue
+      centre: [1.0000, -0.6000]
+      svg_radius: 0.095
+
+    - id: tower_08
+
+      label: T08
+
+      team: blue
+      centre: [0.6500, -0.2500]
+      svg_radius: 0.095
+
+# Planning interpretation.
+planning:
+  # Only physical geometry should enter the static obstacle map.
+  static_obstacles:
+    - arena_boundaries
+
+  # These are represented as semantic/game zones, not obstacles by default.
+  semantic_zones:
+    - throne_rooms
+    - sima_starting_areas
+    - moat_areas
+    - construction_zones
+    - quarries
+
+  # Stone stacks must be represented in the object map and updated
+  # as the match progresses.
+  dynamic_objects:
+    - quarry_stones
+
+  robot_footprint:
+    model: conservative_circle
+    radius: 0.214
+    status: provisional
+    note: "Validate against the final robot and carrying configuration."
+
+validation:
+  status: preliminary
+  pending:
+    - verify all SVG coordinates against the arena world
+    - verify construction-zone classification against the official layout
+    - verify team-side transformation
+    - verify robot footprint and carrying clearance
+    - confirm ArUco dictionary and marker size

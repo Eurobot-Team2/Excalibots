@@ -1,0 +1,33 @@
+# Eurobot 2027 arena configuration.
+# Dimensions are expressed in metres unless otherwise stated.
+
+arena:
+  length: 3.000
+  width: 2.000
+
+  # Border thickness is specified in the rules.
+  border_thickness: 0.022
+
+  # The rules mention 70 mm border height.
+  border_height: 0.070
+
+  # Origin is the centre of the playing surface.
+  origin_convention: centre
+  x_axis_direction: positive_towards_blue
+  y_axis_direction: positive_towards_positive_table_end
+
+stones:
+  count: 30
+  length: 0.320
+  width: 0.110
+  height: 0.110
+
+  marker:
+    family: aruco
+    id: 13
+    dictionary: DICT_4X4_100
+    placement: four_large_faces
+    size: 0.077667
+
+placements:
+  source: arena_geometry.yaml

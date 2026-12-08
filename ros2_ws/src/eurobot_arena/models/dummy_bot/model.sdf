@@ -1,0 +1,701 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sdf version="1.7">
+  <model name="dummy_bot">
+    <static>false</static>
+    <link name="base_link">
+      <pose>0 0 0.04 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0.105 0 0 0</pose>
+        <mass>3.0</mass>
+        <inertia>
+          <ixx>0.0325</ixx>
+          <iyy>0.0325</iyy>
+          <izz>0.0338</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="body_collision">
+        <pose>0 0 0.105 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.26 0.26 0.23</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="body_visual">
+        <pose>0 0 0.105 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.26 0.26 0.23</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.10 0.30 1</ambient>
+          <diffuse>0.08 0.15 0.40 1</diffuse>
+        </material>
+      </visual>
+      <visual name="front_marker">
+        <pose>0.131 0 0.105 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004 0.10 0.04</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.0 0.8 0.9 1</ambient>
+          <diffuse>0.0 0.8 0.9 1</diffuse>
+        </material>
+      </visual>
+      <visual name="mast_pole">
+        <pose>-0.06 0 0.19 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.02 0.02 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+      <visual name="mast_support">
+        <pose>-0.06 0 0.27 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.08 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.9 0.9 0.9 1</ambient>
+          <diffuse>0.9 0.9 0.9 1</diffuse>
+        </material>
+      </visual>
+      <collision name="lift_column_collision">
+        <pose>0.15 0 0.145 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.08 0.29</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="lift_column_visual">
+        <pose>0.15 0 0.145 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.08 0.29</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.25 0.25 0.25 1</ambient>
+          <diffuse>0.35 0.35 0.35 1</diffuse>
+        </material>
+      </visual>
+      <collision name="caster_front_collision">
+        <pose>0.11 0 -0.02 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.02</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0</mu>
+              <mu2>0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="caster_front_visual">
+        <pose>0.11 0 -0.02 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.02</radius>
+          </sphere>
+        </geometry>
+      </visual>
+      <collision name="caster_rear_collision">
+        <pose>-0.11 0 -0.02 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.02</radius>
+          </sphere>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0</mu>
+              <mu2>0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="caster_rear_visual">
+        <pose>-0.11 0 -0.02 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.02</radius>
+          </sphere>
+        </geometry>
+      </visual>
+      <sensor name="lidar" type="gpu_lidar">
+        <pose>0.02 0 0.27 0 0 0</pose>
+        <ignition_frame_id>lidar_link</ignition_frame_id>
+        <topic>scan</topic>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <visualize>false</visualize>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.15</min>
+            <max>6.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+      <sensor name="camera" type="camera">
+        <pose>0.25 0 0.35 0 0.698131701 0</pose>
+        <ignition_frame_id>camera_link</ignition_frame_id>
+        <topic>camera/image_raw</topic>
+        <update_rate>20</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.780235837</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>5</far>
+          </clip>
+        </camera>
+      </sensor>
+      <sensor name="imu" type="imu">
+        <pose>0 0 0.105 0 0 0</pose>
+        <ignition_frame_id>imu_link</ignition_frame_id>
+        <topic>imu/data</topic>
+        <update_rate>100</update_rate>
+        <always_on>true</always_on>
+      </sensor>
+    </link>
+    <link name="lift_link">
+      <pose>0.22 0 0.045 0 0 0</pose>
+      <inertial>
+        <mass>0.25</mass>
+        <inertia>
+          <ixx>0.001</ixx>
+          <iyy>0.001</iyy>
+          <izz>0.001</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="lift_collision">
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.06</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="lift_visual">
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.06</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.15 1</ambient>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <link name="wrist_link">
+      <pose>0.22 0 0.045 0 0 0</pose>
+      <inertial>
+        <mass>0.18</mass>
+        <inertia>
+          <ixx>0.0007</ixx>
+          <iyy>0.0007</iyy>
+          <izz>0.0007</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="wrist_collision">
+        <geometry>
+          <box>
+            <size>0.08 0.08 0.08</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="wrist_visual">
+        <geometry>
+          <box>
+            <size>0.08 0.08 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.15 0.15 0.15 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <link name="left_finger">
+      <pose>0.285 0.06 0.045 0 0 0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.0002</ixx>
+          <iyy>0.0002</iyy>
+          <izz>0.0002</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="finger_collision">
+        <geometry>
+          <box>
+            <size>0.250 0.010 0.080</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="finger_visual">
+        <geometry>
+          <box>
+            <size>0.250 0.010 0.080</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.7 0.7 0.7 1</ambient>
+          <diffuse>0.8 0.8 0.8 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <link name="right_finger">
+      <pose>0.285 -0.06 0.045 0 0 0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.0002</ixx>
+          <iyy>0.0002</iyy>
+          <izz>0.0002</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="finger_collision">
+        <geometry>
+          <box>
+            <size>0.250 0.010 0.080</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.8</mu>
+              <mu2>0.8</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="finger_visual">
+        <geometry>
+          <box>
+            <size>0.250 0.010 0.080</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.7 0.7 0.7 1</ambient>
+          <diffuse>0.8 0.8 0.8 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="lift_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>lift_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.23</upper>
+          <effort>80</effort>
+          <velocity>0.25</velocity>
+        </limit>
+        <dynamics>
+          <damping>8.0</damping>
+          <friction>0.4</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="wrist_joint" type="revolute">
+      <parent>lift_link</parent>
+      <child>wrist_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.5708</lower>
+          <upper>1.5708</upper>
+          <effort>12</effort>
+          <velocity>1.5</velocity>
+        </limit>
+        <dynamics>
+          <damping>1.0</damping>
+          <friction>0.1</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="left_finger_joint" type="prismatic">
+      <pose>0.22 0 0.045 0 0 0</pose>
+      <parent>wrist_link</parent>
+      <child>left_finger</child>
+      <axis>
+        <xyz expressed_in="__model__">0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.105</upper>
+          <effort>30</effort>
+          <velocity>0.12</velocity>
+        </limit>
+        <dynamics>
+          <damping>4.0</damping>
+          <friction>0.2</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <joint name="right_finger_joint" type="prismatic">
+      <pose>0.22 0 0.045 0 0 0</pose>
+      <parent>wrist_link</parent>
+      <child>right_finger</child>
+      <axis>
+        <xyz expressed_in="__model__">0 -1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.105</upper>
+          <effort>30</effort>
+          <velocity>0.12</velocity>
+        </limit>
+        <dynamics>
+          <damping>4.0</damping>
+          <friction>0.2</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <plugin filename="ignition-gazebo-joint-position-controller-system" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>lift_joint</joint_name>
+      <topic>lift_cmd</topic>
+      <p_gain>80</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>8</d_gain>
+      <cmd_max>80</cmd_max>
+      <cmd_min>-80</cmd_min>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-position-controller-system" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>wrist_joint</joint_name>
+      <topic>wrist_cmd</topic>
+      <p_gain>60</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>4</d_gain>
+      <cmd_max>12</cmd_max>
+      <cmd_min>-12</cmd_min>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-position-controller-system" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>left_finger_joint</joint_name>
+      <topic>left_finger_cmd</topic>
+      <p_gain>120</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>30</cmd_max>
+      <cmd_min>-30</cmd_min>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-position-controller-system" name="ignition::gazebo::systems::JointPositionController">
+      <joint_name>right_finger_joint</joint_name>
+      <topic>right_finger_cmd</topic>
+      <p_gain>120</p_gain>
+      <i_gain>0</i_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>30</cmd_max>
+      <cmd_min>-30</cmd_min>
+    </plugin>
+    <link name="left_wheel">
+      <pose>0 0.12 0.04 0 0 0</pose>
+      <inertial>
+        <mass>0.2</mass>
+        <inertia>
+          <ixx>0.0000867</ixx>
+          <iyy>0.00016</iyy>
+          <izz>0.0000867</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.04</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.04</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <link name="right_wheel">
+      <pose>0 -0.12 0.04 0 0 0</pose>
+      <inertial>
+        <mass>0.2</mass>
+        <inertia>
+          <ixx>0.0000867</ixx>
+          <iyy>0.00016</iyy>
+          <izz>0.0000867</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.04</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.04</radius>
+            <length>0.02</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>left_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>right_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="ignition-gazebo-diff-drive-system" name="ignition::gazebo::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.24</wheel_separation>
+      <wheel_radius>0.04</wheel_radius>
+      <!-- Combined bound: 0.40 + 0.12 * 2.5 = 0.70 m/s per wheel. -->
+      <min_linear_velocity>-0.40</min_linear_velocity>
+      <max_linear_velocity>0.40</max_linear_velocity>
+      <min_angular_velocity>-2.50</min_angular_velocity>
+      <max_angular_velocity>2.50</max_angular_velocity>
+      <min_linear_acceleration>-0.60</min_linear_acceleration>
+      <max_linear_acceleration>0.60</max_linear_acceleration>
+      <min_angular_acceleration>-3.0</min_angular_acceleration>
+      <max_angular_acceleration>3.0</max_angular_acceleration>
+      <topic>cmd_vel</topic>
+      <odom_topic>/gazebo/odom_truth</odom_topic>
+      <tf_topic>/gazebo/tf_truth</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+    <plugin filename="ignition-gazebo-joint-state-publisher-system" name="ignition::gazebo::systems::JointStatePublisher" />
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test_top1</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test_top1</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test_top1</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test_top1</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test_top1_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test_top1_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test_top1_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test_top1_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test_top2</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test_top2</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test_top2</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test_top2</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test_top2_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test_top2_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test_top2_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test_top2_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test1</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test1</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test1</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test1</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test1_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test1_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test1_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test1_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test1_top1</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test1_top1</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test1_top1</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test1_top1</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test1_top1_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test1_top1_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test1_top1_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test1_top1_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test1_top2</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test1_top2</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test1_top2</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test1_top2</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test1_top2_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test1_top2_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test1_top2_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test1_top2_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test2</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test2</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test2</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test2</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test2_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test2_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test2_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test2_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test2_top1</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test2_top1</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test2_top1</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test2_top1</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test2_top1_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test2_top1_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test2_top1_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test2_top1_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test2_top2</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test2_top2</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test2_top2</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test2_top2</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test2_top2_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test2_top2_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test2_top2_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test2_top2_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test3</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test3</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test3</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test3</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test3_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test3_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test3_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test3_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test3_top1</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test3_top1</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test3_top1</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test3_top1</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test3_top1_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test3_top1_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test3_top1_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test3_top1_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test3_top2</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test3_top2</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test3_top2</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test3_top2</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test3_top2_mirror</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test3_top2_mirror</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test3_top2_mirror</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test3_top2_mirror</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test4</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test4</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test4</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test4</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test4_top1</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test4_top1</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test4_top1</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test4_top1</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test4_top2</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test4_top2</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test4_top2</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test4_top2</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test5</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test5</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test5</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test5</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test5_top1</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test5_top1</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test5_top1</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test5_top1</output_topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-detachable-joint-system" name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>wrist_link</parent_link><child_model>stone_test5_top2</child_model><child_link>body</child_link>
+      <detach_topic>/eurobot/gripper/detach/stone_test5_top2</detach_topic><attach_topic>/eurobot/gripper/attach/stone_test5_top2</attach_topic><output_topic>/eurobot/gripper/gazebo_attachment_state/stone_test5_top2</output_topic>
+    </plugin>
+  </model>
+</sdf>
